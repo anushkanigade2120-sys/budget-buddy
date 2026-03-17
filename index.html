@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budget Buddy</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="nav-left">
+      <span class="logo">💰 Budget Buddy</span>
+      <span class="current-month" id="currentMonth"></span>
+    </div>
+    <div class="nav-right">
+      <button class="theme-toggle" id="themeToggle" aria-label="Toggle dark mode">🌙</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- SUMMARY CARDS -->
+    <section class="summary-grid">
+      <div class="card summary-card">
+        <div class="card-icon">💸</div>
+        <div class="card-info">
+          <span class="card-label">Total Expenses</span>
+          <span class="card-value" id="totalExpenses">₹0.00</span>
+        </div>
+      </div>
+      <div class="card summary-card">
+        <div class="card-icon">🧾</div>
+        <div class="card-info">
+          <span class="card-label">No. of Expenses</span>
+          <span class="card-value" id="expenseCount">0</span>
+        </div>
+      </div>
+      <div class="card summary-card">
+        <div class="card-icon">📈</div>
+        <div class="card-info">
+          <span class="card-label">Highest Expense</span>
+          <span class="card-value" id="highestExpense">₹0.00</span>
+        </div>
+      </div>
+      <div class="card summary-card">
+        <div class="card-icon">🏆</div>
+        <div class="card-info">
+          <span class="card-label">Top Category</span>
+          <span class="card-value" id="topCategory">—</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="main-grid">
+      <!-- ADD / EDIT FORM -->
+      <section class="card form-card">
+        <h2 class="section-title" id="formTitle">Add Expense</h2>
+        <form id="expenseForm" novalidate>
+          <input type="hidden" id="editId" />
+          <div class="form-group">
+            <label for="expenseTitle">Title</label>
+            <input type="text" id="expenseTitle" placeholder="e.g. Grocery run" autocomplete="off" />
+            <span class="error" id="titleError"></span>
+          </div>
+          <div class="form-group">
+            <label for="expenseAmount">Amount (₹)</label>
+            <input type="number" id="expenseAmount" placeholder="0.00" min="0.01" step="0.01" />
+            <span class="error" id="amountError"></span>
+          </div>
+          <div class="form-group">
+            <label for="expenseCategory">Category</label>
+            <select id="expenseCategory"></select>
+          </div>
+          <div class="form-group">
+            <label for="expenseDate">Date</label>
+            <input type="date" id="expenseDate" />
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-primary" id="submitBtn">Add Expense</button>
+            <button type="button" class="btn btn-ghost" id="cancelEdit" style="display:none">Cancel</button>
+          </div>
+        </form>
+      </section>
+
+      <!-- CHART -->
+      <section class="card chart-card">
+        <h2 class="section-title">Spending by Category</h2>
+        <canvas id="expenseChart"></canvas>
+        <div id="chartLegend" class="chart-legend"></div>
+      </section>
+    </div>
+
+    <!-- FILTERS -->
+    <section class="card filters-card">
+      <div class="filters">
+        <input type="text" id="searchInput" placeholder="🔍 Search expenses..." class="filter-input" />
+        <select id="filterCategory" class="filter-input">
+          <option value="">All Categories</option>
+        </select>
+        <input type="month" id="filterMonth" class="filter-input" />
+        <button class="btn btn-ghost" id="clearFilters">Clear Filters</button>
+        <div class="filter-actions-right">
+          <button class="btn btn-outline" id="exportCSV">⬇ Export CSV</button>
+          <button class="btn btn-danger" id="clearAll">🗑 Clear All</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- EXPENSE TABLE -->
+    <section class="card table-card">
+      <h2 class="section-title">Expenses <span class="count-badge" id="listCount"></span></h2>
+      <div class="table-wrapper">
+        <table id="expenseTable">
+          <thead>
+            <tr>
+              <th>Title</th>
+              <th>Category</th>
+              <th>Amount</th>
+              <th>Date</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="expenseTableBody"></tbody>
+        </table>
+        <div class="empty-state" id="emptyState">
+          <span>🪙</span>
+          <p>No expenses yet. Add one above!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
